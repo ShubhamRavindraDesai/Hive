@@ -452,9 +452,10 @@ export default function Home() {
               ].map((skill, index) => {
                 const IconComponent = skill.icon;
                 const IconComponent2 = skill.icon2;
-                const IconComponent3 = skill.icon3;
-                const IconComponent4 = skill.icon4;
-                const IconComponent5 = skill.icon5;
+                const skillWithIcons = skill as typeof skill & { icon3?: typeof skill.icon; icon4?: typeof skill.icon; icon5?: typeof skill.icon };
+                const IconComponent3 = skillWithIcons.icon3;
+                const IconComponent4 = skillWithIcons.icon4;
+                const IconComponent5 = skillWithIcons.icon5;
                 return (
                   <motion.div
                     key={index}
